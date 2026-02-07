@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>العد التنازلي لرمضان</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+}
+
+.container{
+  background:rgba(0,0,0,0.55);
+  padding:30px 40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+h1{
+  margin-bottom:25px;
+}
+
+.countdown{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.box{
+  background:#ffd700;
+  color:black;
+  padding:15px;
+  border-radius:12px;
+  min-width:90px;
+}
+
+.box span{
+  font-size:32px;
+  font-weight:bold;
+  display:block;
+}
+
+#message{
+  margin-top:20px;
+  font-size:22px;
+  color:#ffd700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🌙 العد التنازلي لشهر رمضان 🌙</h1>
+
+  <div class="countdown">
+    <div class="box"><span id="days">0</span>أيام</div>
+    <div class="box"><span id="hours">0</span>ساعات</div>
+    <div class="box"><span id="minutes">0</span>دقائق</div>
+    <div class="box"><span id="seconds">0</span>ثواني</div>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<audio src="abd">abd</audio>
+
+<script>
+// 🔴 عداد 14 يوم من اليوم (3 فبراير)
+const now = new Date();
+const ramadanDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14, 0,0,0).getTime();
+
+const d = document.getElementById("days");
+const h = document.getElementById("hours");
+const m = document.getElementById("minutes");
+const s = document.getElementById("seconds");
+const msg = document.getElementById("message");
+const adhan = document.getElementById("adhan");
+
+let played = false;
+
+function update(){
+  const now = new Date().getTime();
+  const diff = ramadanDate - now;
+
+  if(diff <= 0){
+    d.innerText = h.innerText = m.innerText = s.innerText = 0;
+    msg.innerText = "🌙 رمضان كريم 🌙";
+
+    if(!played){
+      adhan.play();
+      played = true;
+    }
+    return;
+  }
+
+  d.innerText = Math.floor(diff / (1000*60*60*24));
+  h.innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  m.innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+  s.innerText = Math.floor((diff % (1000*60)) / 1000);
+}
+
+setInterval(update,1000);
+update();
+</script>
+
+</body>
+</html>
